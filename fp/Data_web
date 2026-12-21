@@ -1,1 +1,10 @@
 Redesign the existing HTML dashboard with a clean, professional and responsive UX. Reduce the database overview at the top to a compact header with category chips, counts, search and filters. Place the circular Data Web exactly in the center of the remaining workspace, maximizing its size and readability. When a table is clicked, show its existing details in a scrollable right-side panel without shifting the graph. Eliminate unnecessary whitespace and scrolling. Preserve all existing data, relationships, colors and interactions. Return the complete updated, self-contained HTML with CSS and JavaScript.
+Enhance the visual quality of the existing Agent-X Data Web without changing its current layout or data model.
+
+- Use smooth, curved SVG paths for existing table relationships to create a true spider-web appearance. Show the complete web by default with thin, subtle connecting lines.
+- When a table is selected, emphasize its node and directly connected tables with stronger colors and thicker links. Fade unrelated elements to approximately 25–35% opacity, but keep the overall web visible and readable.
+- Keep the central PostgreSQL hub and color-coded category arcs. Replace the generic “TABLE” selection badge with the selected table name and relationship count.
+- Improve label orientation, spacing, typography and contrast. Prevent labels from overlapping or appearing upside down. Add full-name tooltips where necessary.
+- Retain the existing right-side table details panel, search, zoom, filters and reset behavior. Add smooth, subtle transitions during selection without moving the nodes.
+
+Keep the design minimal, professional and responsive. Preserve all existing functionality and represent only verified relationships; distinguish any candidate links rather than presenting them as confirmed. Return the complete updated HTML, CSS and JavaScript.
