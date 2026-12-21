@@ -1,0 +1,15 @@
+Prompt: Agent X – Script Authoring High-Level Architecture
+
+Create a completely new, professional, static architecture diagram using the attached diagram exclusively as the factual reference. Do not copy its layout. The objective is to explain the end-to-end script authoring process clearly to engineers, architects, and stakeholders on a single landscape page.
+
+Use a left-to-right, layered architecture with a central agent orchestration flow:
+
+1. User & Frontend: QA Automation Engineer → React Script Authoring UI. Show framework configuration, test-case selection, workflow initiation, progress and artifact download.
+2. Backend (FastAPI): Show the Script Authoring Engine with the Orchestrator coordinating Planner → Generator → Evaluator. Connect the Evaluator's failure path to the Healer, then back to the Evaluator for one retry, as shown in the reference.
+3. Supporting Integrations: GitHub (framework repository), QMetry (manual test cases), Bifrost AI Gateway (LLM), and Playwright MCP (browser automation). Place integrations in a clearly separated supporting layer and connect them to their relevant components based on the source evidence. Show the target application as the browser automation destination.
+4. End-to-End Workflow: Prepare framework context → prepare test cases (QMetry or uploaded files) → create Playwright workspace → plan tests → generate TypeScript scripts → execute tests → conditional self-healing → deliver artifacts.
+5. Output: Downloadable ZIP containing Playwright TypeScript scripts, test plan, Playwright configuration, package.json, framework standards, execution results and manifest.
+
+Visual requirements: Use compact, consistent icons, spacious alignment, subtle color-coded layers, readable typography, and clear directional arrows. Make the orchestration engine the visual centerpiece. Distinguish normal flow from the conditional repair loop. Avoid redundant diagrams, oversized cards, paragraphs, overlapping labels and unnecessary technology names. Use concise functional descriptions rather than generic labels. Keep all facts grounded in the supplied reference; do not invent services or relationships.
+
+Deliver a polished, high-resolution landscape SVG and PNG suitable for embedding in Confluence. No JavaScript or interactive functionality is required.
