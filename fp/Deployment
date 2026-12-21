@@ -1,0 +1,14 @@
+Prompt: Agent X – Interactive Deployment Workflow Architecture
+
+Create a new interactive deployment workflow explorer using the attached detailed deployment document and workflow YAML as factual references. Do not copy their visual layout or invent deployment steps.
+
+Use a clean, layered SVG dependency map, showing the flow from branch/event trigger → application-specific GitHub Actions workflow → shared reusable ECS workflow → validation, build, image publishing, infrastructure deployment and ECS verification. Derive the precise job sequence and dependencies from the source material.
+
+• Provide compact top selectors for environment and workflow route. Clearly distinguish the main deployment route, feature/hotfix route and optional telemetry diagnostics.
+• When a stage is selected, highlight its actual dependencies and dim unrelated stages to 25–30% opacity without hiding them.
+• Show stage details in a right-side inspector: purpose, trigger, inputs, outputs, conditions, source workflow reference, validation and failure handling.
+• Distinguish Terraform configuration from confirmed execution, CloudFormation prerequisites, and conditional ECS service updates. Mark skipped, optional and unverified steps accurately. Never display secrets or credentials.
+• Use a professional, uncluttered design with readable 14–16px body text, 18–20px headings, compact icons, curved connectors, fit/zoom/reset controls and no overlapping labels.
+• Keep the existing release diagrams intact. Produce a self-contained Confluence HTML macro with uniquely scoped CSS, inline SVG and isolated JavaScript, approximately 1000px tall. Optimize selection updates without recalculating the entire layout.
+
+Return the complete paste-ready HTML macro and verify that every displayed relationship is supported by the supplied source material.
