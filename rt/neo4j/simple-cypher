@@ -1,0 +1,13 @@
+CREATE CONSTRAINT kg_demo_prathap_id_unique IF NOT EXISTS
+FOR (n:KgDemoPrathap) REQUIRE n.id IS UNIQUE;
+
+MERGE (m:KgDemoPrathap {id: 'prathap-demo-machine-01'})
+ON CREATE SET m.name = 'Demo Packaging Sealer'
+MERGE (f:KgDemoPrathap {id: 'prathap-demo-failure-01'})
+ON CREATE SET f.name = 'Incomplete Package Seal'
+MERGE (f)-[:OCCURRED_ON]->(m)
+RETURN f, m;
+
+MATCH p = (:KgDemoPrathap {id: 'prathap-demo-failure-01'})
+  -[:OCCURRED_ON]->(:KgDemoPrathap {id: 'prathap-demo-machine-01'})
+RETURN p;
