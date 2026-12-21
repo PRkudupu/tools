@@ -11,3 +11,28 @@ RETURN f, m;
 MATCH p = (:KgDemoPrathap {id: 'prathap-demo-failure-01'})
   -[:OCCURRED_ON]->(:KgDemoPrathap {id: 'prathap-demo-machine-01'})
 RETURN p;
+
+MATCH (f:KgDemoPrathap {id: 'prathap-demo-failure-01'})
+      -[r:OCCURRED_ON]->
+      (m:KgDemoPrathap {id: 'prathap-demo-machine-01'})
+DELETE r, f, m;
+
+DROP CONSTRAINT kg_demo_prathap_id_unique IF EXISTS;
+
+
+CREATE CONSTRAINT machine_id_unique IF NOT EXISTS
+FOR (m:Machine) REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT failure_event_id_unique IF NOT EXISTS
+FOR (f:FailureEvent) REQUIRE f.id IS UNIQUE;
+
+MERGE (m:Machine {id: 'PKG-L03-SEAL-01'})
+ON CREATE SET m.name = 'Carton Sealer 1', m.line = 'Packaging Line 3'
+MERGE (f:FailureEvent {id: 'INC-2026-0142'})
+ON CREATE SET f.description = 'Carton jam at infeed',
+              f.occurredAt = datetime('2026-12-21T14:00:00Z')
+MERGE (f)-[:OCCURRED_ON]->(m);
+
+MATCH p = (:FailureEvent {id: 'INC-2026-0142'})
+  -[:OCCURRED_ON]->(:Machine {id: 'PKG-L03-SEAL-01'})
+RETURN p;
