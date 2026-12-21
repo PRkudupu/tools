@@ -1,0 +1,14 @@
+Master prompt: Interactive Agent X Architecture Web
+
+Act as a senior enterprise architect and UI/UX engineer. Redesign the existing Agent X architecture visualization using the same professional interactive SVG style as the completed Data Web. Preserve all existing architecture information and components.
+
+- Header: Display “Agent X – Interactive Architecture” with a compact overview. Add eight clearly labeled, color-coded category controls at the top: Frontend, Backend, Data Layer, AI Gateway, Monitoring, CI/CD Pipeline, AWS Infrastructure, and Security & Secrets. Include a short purpose description for each.
+- Architecture web: Keep Agent X as a fixed central hub. Arrange the eight domains radially around it, with their components connected using smooth SVG curves. Use consistent colors, spacing, and clear labels. Show only documented connections.
+- Selection: When a user selects a category or component, highlight its relevant nodes and connections. Dim unrelated branches without removing, collapsing or disabling them. Keep every branch clickable and in its original position. Clicking the central hub or Reset restores the full view.
+- Details panel: On the right, show the selected category or component, its purpose, technologies, responsibilities and documented connections. Update the panel when selection changes.
+- Typography: Use 18–20px bold category headings, 13–15px component labels, an 18–20px details heading and 14–16px detail text. Ensure everything is readable at default zoom, with no overlapping or clipped labels.
+- Controls: Provide search, zoom, pan, fit-to-screen and reset.
+- Performance: Calculate node and label positions only during initialization or resize. Update selection styling and details without rebuilding the graph.
+- Confluence: Create a self-contained HTML macro fragment with inline SVG, isolated JavaScript, scoped CSS, and a unique container ID. Use a responsive container approximately 1000px tall on desktop. Fit the diagram to the available space and make the details panel independently scrollable. Do not interfere with the existing Data Web macro.
+
+Retain the actual Agent X content. Do not invent technologies or relationships. Validate all eight categories, readability, selections and macro rendering. Return the complete paste-ready HTML macro code.
