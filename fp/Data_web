@@ -8,3 +8,5 @@ Enhance the visual quality of the existing Agent-X Data Web without changing its
 - Retain the existing right-side table details panel, search, zoom, filters and reset behavior. Add smooth, subtle transitions during selection without moving the nodes.
 
 Keep the design minimal, professional and responsive. Preserve all existing functionality and represent only verified relationships; distinguish any candidate links rather than presenting them as confirmed. Return the complete updated HTML, CSS and JavaScript.
+
+Update the central hub dynamically. When a category is selected, display its name and table count, and change the hub color to match the selected category. When a table is selected, display its name and relationship count using its category color. Restore the original PostgreSQL hub when selection is cleared. Fix overlapping labels across all categories, especially Execution & Scheduling and Artifacts & Requirements at the top and bottom of the circle. Use adaptive radial angles, staggered labels and adequate spacing so every table remains readable at default zoom. Preserve all existing relationships, selection behavior and overall layout.
