@@ -12,3 +12,21 @@ Transform the supplied Agent X CI/CD deployment-flow diagram into an interactive
 - Verify every stage selection, details panel, arrows, reset and responsive layout. This is an interactive documentation diagram, not a live deployment control.
 
 Use the attached CI/CD diagram as the source of truth and visual reference.
+
+Create a completely new Agent X CI/CD & Deployment Explorer from the supplied pipeline information. Do not reuse the current block/card layout. Think like a senior UX designer.
+
+Design it as a clean, interactive metro-style release journey: a horizontal or gently curved SVG path with eight small, elegant technology-icon nodes connected by directional arrows. Use the actual sequence: Code Merge, GitHub Actions, Build & Test, Docker Image, Amazon ECR, Terraform, ECS Deployment, and Health Verification.
+
+At the top, display four compact phase selectors with plain-English purposes:
+• Source & Workflow — initiate the release
+• Build & Validation — verify the code
+• Package & Publish — prepare deployable artifacts
+• Infrastructure & Deployment — release and verify the application
+
+Do not display large boxes or paragraphs inside the diagram. Each node should have only an icon and a concise 15–16px label. Show the full journey at default zoom without horizontal scrolling.
+
+When a user clicks a node, highlight it and its associated path in its phase color, dim other nodes to 25–30%, and show a concise explanation in a right-side details panel. Clicking a phase highlights its associated steps and explains that phase. Clicking Reset restores the complete view. Keep all nodes clickable and stationary; nothing should disappear.
+
+Keep deployment and rollback information accessible through a compact secondary tab or expandable panel rather than permanently occupying the canvas. Use only facts verified in the supplied pipeline; label any unknowns clearly.
+
+Use a white background, restrained colors, balanced spacing, 18–20px section headings, 14–16px detail text, and the same polished typography as the Agent X Architecture Explorer. Avoid decorative clutter. Build self-contained HTML and a paste-ready Confluence HTML macro with isolated JavaScript, scoped CSS, inline SVG, unique IDs and responsive sizing. Test all selections, labels, reset and macro compatibility.
