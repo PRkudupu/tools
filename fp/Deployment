@@ -12,3 +12,12 @@ Use a clean, layered SVG dependency map, showing the flow from branch/event trig
 • Keep the existing release diagrams intact. Produce a self-contained Confluence HTML macro with uniquely scoped CSS, inline SVG and isolated JavaScript, approximately 1000px tall. Optimize selection updates without recalculating the entire layout.
 
 Return the complete paste-ready HTML macro and verify that every displayed relationship is supported by the supplied source material.
+Refine the architecture to show the actual YAML workflow hierarchy.
+
+Show three clearly distinguished levels:
+
+1. Trigger: PR merged into the target branch → push event, or another trigger explicitly defined in the YAML.
+2. Application workflow: ecs-agentx-assure-alpha-api.yml (Agent X AssureAlpha API). Show its trigger, environment selection, conditions and reusable workflow call.
+3. Shared ECS workflow: ecs-main-wf.yml@dev. Enclose its internal jobs in a distinct visual container: init, validateTemplates, sonarScanning, prerequisitesdeployment, buildanddeploy, maincftdeployment and UpdateService. Derive the exact job relationships, parallel execution and conditions from the actual YAML needs and if clauses; do not assume they all execute sequentially or on every environment.
+
+Make the two YAML filenames prominent on their workflow headers and in the right-side Selected Workflow / Selected Job panel. Include the exact source file, job ID, purpose, trigger/condition, upstream dependencies, outputs and observed status where evidence exists. Show CloudFormation jobs and Terraform configuration distinctly; clearly mark skipped or conditional jobs. Use readable typography, clean directional arrows, and a consistent color for each workflow level. Preserve the selectors and interactions, deduplicate identical nodes, keep unrelated routes dim but readable, and generate the complete paste-ready Confluence HTML macro.
