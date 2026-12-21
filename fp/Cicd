@@ -1,0 +1,14 @@
+Prompt: Agent X Interactive CI/CD & Deployment Explorer
+
+Transform the supplied Agent X CI/CD deployment-flow diagram into an interactive, professional HTML visualization matching the visual quality of the Architecture Explorer and Data Web.
+
+- Preserve the existing pipeline stages, technology icons, ordering and documented connections. Verify all labels against the source; do not invent missing stages.
+- Use a horizontal left-to-right flow with clearly numbered stages, clickable cards, directional SVG arrows and logical groupings for build, validation, deployment and verification.
+- Clicking a stage highlights its incoming and outgoing connections and dims unrelated stages without hiding them. Keep all stages readable and clickable.
+- Show a right-side details panel containing the selected stage's purpose, technology, inputs, outputs, documented validation gates and failure handling.
+- Include a separate deployment/rollback lane underneath the main flow, using documented rollback steps and decision points only. Clearly distinguish planned or unverified steps.
+- Add a compact header, reset control and a legend. Use 18–20px stage headings, 14–16px detail text, consistent typography, generous spacing and responsive sizing.
+- Deliver complete standalone HTML and a paste-ready Confluence HTML macro with inline SVG, individually scoped CSS, isolated JavaScript and a unique container ID. Avoid third-party dependencies and interference with other macros.
+- Verify every stage selection, details panel, arrows, reset and responsive layout. This is an interactive documentation diagram, not a live deployment control.
+
+Use the attached CI/CD diagram as the source of truth and visual reference.
