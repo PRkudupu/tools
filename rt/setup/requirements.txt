@@ -1,0 +1,2 @@
+# Starter dependency list; validate compatibility in your environment.
+langgraph==1.3.5
