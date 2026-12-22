@@ -1,0 +1,14 @@
+LangGraph setup for Python 3.15.3 (Git Bash)
+
+LangGraph 1.3.5 is the current release. Its metadata allows Python 3.11+, but does not explicitly list 3.15 as tested. Use your approved package index and this script to check compatibility before installing.
+
+source .venv/Scripts/activate
+python --version
+python -m pip install --dry-run --only-binary=:all: "langgraph==1.3.5" && \
+python -m pip install --only-binary=:all: "langgraph==1.3.5" && \
+python -m pip check && \
+python -c "from langgraph.graph import StateGraph; print('LangGraph installed successfully')"
+
+The dry run checks whether all required packages can resolve for your environment. If it fails, stop there and share the error.
+
+LangGraph 1.3.5 on PyPI (https://pypi.org/project/langgraph/1.3.5/?utm_source=chatgpt.com)
