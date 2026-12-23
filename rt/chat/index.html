@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Graph Chat</title>
+<style>
+*{box-sizing:border-box} body{font:16px system-ui;background:#eef2f7;margin:0;color:#18304b} main{max-width:760px;margin:5vh auto;background:white;padding:24px;border-radius:16px} h1{margin-top:0} #messages{min-height:280px;max-height:55vh;overflow:auto} .message{background:#eef2f7;padding:12px;border-radius:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere} .user{background:#dcecff;text-align:right} form{display:flex;gap:8px} input{flex:1;min-width:0;padding:12px;border:1px solid #aab5c2;border-radius:8px} button{background:#165baf;color:white;border:0;padding:12px;border-radius:8px} button:disabled{opacity:.6} .flow{font-size:13px;color:#52657b}
+</style>
+</head>
+<body><main>
+<h1>Knowledge Graph Chat</h1>
+<p class="flow">Question → API → LangGraph → Neo4j → Answer</p>
+<p>Ask about a fictional packaging machine and its recorded failures.</p>
+<div id="messages" role="log" aria-live="polite"></div>
+<form id="chat"><input id="question" aria-label="Question" required maxlength="500" placeholder="What failures occurred on PKG-L03-SEAL-01?"><button id="send">Send</button></form>
+</main>
+<script>
+const form=document.querySelector('#chat'), input=document.querySelector('#question'), messages=document.querySelector('#messages'), button=document.querySelector('#send');
+function add(text,role){const div=document.createElement('div');div.className='message '+role;div.textContent=text;messages.append(div);messages.scrollTop=messages.scrollHeight;return div;}
+form.addEventListener('submit',async event=>{event.preventDefault();const question=input.value.trim();if(!question)return;add(question,'user');input.value='';button.disabled=true;const pending=add('Searching graph…','assistant');try{const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});const data=await response.json();pending.textContent=data.answer||'Query failed.';}catch{pending.textContent='Could not reach the Python server.';}finally{button.disabled=false;input.focus();}});
+</script>
+</body></html>
