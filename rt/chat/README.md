@@ -84,3 +84,24 @@ CHAT_DEMO=1 python -m uvicorn chat_api:app --host 127.0.0.1 --port 8000
 ```
 
 If the version check still fails, stop and inspect the installation error. Do not force ONNX Runtime or recreate the existing environment just to run this chat.
+
+
+## Next step: connect to Neo4j after check.cypher succeeds
+
+If check.cypher returned the expected fictional machine and failure, do not seed the database again. The VS Code Neo4j extension and the Python app have separate connections.
+
+1. Stop the running Uvicorn server with Ctrl+C. Stay in the chat folder with the virtual environment active.
+2. In Git Bash, enter the following, replacing the URI and user with your approved read-only sandbox connection settings (use the exact scheme, host and port from your approved connection):
+
+```bash
+export NEO4J_URI="YOUR_APPROVED_NEO4J_URI"
+export NEO4J_USER="YOUR_USERNAME"
+export NEO4J_DATABASE="neo4j"
+unset CHAT_DEMO
+python chat_api.py
+```
+
+3. Type the password at the local prompt; it is not displayed. Do not put credentials in this README, source files, GitHub, or chat. If the database name differs, use the approved database name.
+4. Wait until Uvicorn reports it is running on http://127.0.0.1:8000, refresh that page and ask: What failures occurred on PKG-L03-SEAL-01?
+
+The expected response is Carton Sealer 1: Carton jam at infeed, with no Fictional demo prefix. If the app reports a Neo4j query failure, review your configured URI, user, database, TLS requirements, and approved access. Do not change certificate validation or write to the database.
