@@ -65,3 +65,22 @@ The Python entry point prompts for the password if it is not already set securel
 - No matching machine: use the fictional ID in demo mode or an authorized existing sample ID in the sandbox.
 
 This starter is not production-ready. Test locally with fictional data first; no client credentials or private data belong in GitHub.
+
+
+## Quick fix: No module named uvicorn
+
+If LangGraph is already installed but the combined requirements file fails on ChromaDB / ONNX Runtime, install the chat packages directly in the active virtual environment using your approved package index. This is the actual install, not a dry run:
+
+```bash
+python -m pip install --only-binary=:all: fastapi uvicorn neo4j
+python -m uvicorn --version
+python -m pip show fastapi uvicorn neo4j
+```
+
+Only after Uvicorn prints its version, start the demo from inside the chat folder:
+
+```bash
+CHAT_DEMO=1 python -m uvicorn chat_api:app --host 127.0.0.1 --port 8000
+```
+
+If the version check still fails, stop and inspect the installation error. Do not force ONNX Runtime or recreate the existing environment just to run this chat.
