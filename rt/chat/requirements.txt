@@ -1,0 +1,5 @@
+# Install only from approved package sources. Dry-run before installing.
+langgraph>=1,<2
+neo4j>=5.28,<7
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
